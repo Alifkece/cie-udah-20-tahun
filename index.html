@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#EFAFC5" />
+  <title>Dedee Araaa — 20th Birthday Storybook</title>
+  <meta name="description" content="A Magical Pastel Birthday Storybook written specially for Dedee Araaa's 20th Birthday — 17 Desember." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23EFAFC5'/%3E%3Cpath d='M16 5l2.5 7.2L26 15l-7.5 2.8L16 25l-2.5-7.2L6 15l7.5-2.8z' fill='%23FFF5E9'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Flavors, Sniglet (400 & 800), plus handwritten fallback for Yuyu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Flavors&family=Sniglet:wght@400;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- Shared Pastel Storybook Backdrop & Particle Canvas -->
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <div class="bd-gradient"></div>
+    <div class="bd-orb bd-orb-pink"></div>
+    <div class="bd-orb bd-orb-lavender"></div>
+    <div class="bd-orb bd-orb-peach"></div>
+    <canvas id="particle-canvas" class="bd-canvas"></canvas>
+    <div class="bd-decor-layer" id="bd-decor-layer"></div>
+  </div>
+
+  <!-- =========================================================
+       GATEWAY: KAWAII PASTEL PIN CALCULATOR (PIN: 1720)
+       ========================================================= -->
+  <section class="pin-gate" id="pin-gate" aria-labelledby="calc-heading">
+    <div class="gate-curtain gate-curtain-left" aria-hidden="true"></div>
+    <div class="gate-curtain gate-curtain-right" aria-hidden="true"></div>
+
+    <div class="gate-content" id="gate-content">
+      <div class="gate-badge">
+        <span class="badge-star" aria-hidden="true">✦</span>
+        <span>A MAGICAL STORYBOOK FOR DEDEE ARAAA</span>
+        <span class="badge-star" aria-hidden="true">✦</span>
+      </div>
+
+      <h1 id="calc-heading" class="gate-title">Unlock Your 20th Chapter</h1>
+      <p class="gate-subtitle">Enter the 4-digit secret birthday passcode to open the book</p>
+
+      <!-- Tactile Kawaii Pastel Calculator -->
+      <div class="calc-shell" id="calc-shell" role="application" aria-label="Birthday PIN Calculator">
+        <!-- Cute Pastel Ears / Crown Ornament -->
+        <div class="calc-ears" aria-hidden="true">
+          <span class="calc-ear left"></span>
+          <span class="calc-crown-bow">
+            <svg viewBox="0 0 64 32" width="54" height="27">
+              <path d="M32 16 C22 4, 6 4, 8 16 C10 26, 24 22, 32 16 Z" fill="#EFAFC5" stroke="#87536C" stroke-width="2"/>
+              <path d="M32 16 C42 4, 58 4, 56 16 C54 26, 40 22, 32 16 Z" fill="#EFAFC5" stroke="#87536C" stroke-width="2"/>
+              <circle cx="32" cy="16" r="5.5" fill="#FFF5E9" stroke="#87536C" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="calc-ear right"></span>
+        </div>
+
+        <div class="calc-body">
+          <!-- Top Brand & Solar Strip -->
+          <div class="calc-header">
+            <div class="calc-brand">
+              <span class="brand-dot"></span>
+              <span>ARAAA-20</span>
+            </div>
+            <div class="calc-solar" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- LCD Display -->
+          <div class="calc-screen-bezel">
+            <div class="calc-screen" id="calc-screen">
+              <div class="calc-screen-top">
+                <span class="screen-tag">STORYBOOK LOCK</span>
+                <span class="screen-date">17 • DEC</span>
+              </div>
+              <div class="calc-digits" id="calc-digits" aria-live="polite" aria-label="PIN display">
+                <span class="digit-slot empty">•</span>
+                <span class="digit-slot empty">•</span>
+                <span class="digit-slot empty">•</span>
+                <span class="digit-slot empty">•</span>
+              </div>
+              <div class="calc-status" id="calc-status" role="status">Tap numbers &amp; press ENTER</div>
+            </div>
+          </div>
+
+          <!-- Decorative Ribbon Divider -->
+          <div class="calc-divider" aria-hidden="true">
+            <span>✿</span><span>✦</span><span>♡</span><span>✦</span><span>✿</span>
+          </div>
+
+          <!-- Keypad Grid -->
+          <div class="calc-keypad" id="calc-keypad">
+            <button type="button" class="calc-key num" data-digit="7">7</button>
+            <button type="button" class="calc-key num" data-digit="8">8</button>
+            <button type="button" class="calc-key num" data-digit="9">9</button>
+            <button type="button" class="calc-key action-ac" data-action="ac" aria-label="All Clear">AC</button>
+
+            <button type="button" class="calc-key num" data-digit="4">4</button>
+            <button type="button" class="calc-key num" data-digit="5">5</button>
+            <button type="button" class="calc-key num" data-digit="6">6</button>
+            <button type="button" class="calc-key action-del" data-action="del" aria-label="Delete last digit">DEL</button>
+
+            <button type="button" class="calc-key num" data-digit="1">1</button>
+            <button type="button" class="calc-key num" data-digit="2">2</button>
+            <button type="button" class="calc-key num" data-digit="3">3</button>
+            <button type="button" class="calc-key zero-alt" data-digit="0">0</button>
+
+            <button type="button" class="calc-key action-enter span-4" data-action="enter" id="calc-enter-btn">
+              <span>ENTER STORYBOOK</span>
+              <span class="enter-sparkle" aria-hidden="true">✦</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Corner Decorative Stickers -->
+        <span class="calc-sticker sticker-tl" aria-hidden="true">🌸</span>
+        <span class="calc-sticker sticker-br" aria-hidden="true">✨</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN STORYBOOK APPLICATION (12 CHAPTERS)
+       ========================================================= -->
+  <div class="app is-locked" id="app" data-page="0" aria-hidden="true">
+    <!-- Top Floating Utility Controls (Fullscreen + Sound Dock) -->
+    <div class="top-controls">
+      <button type="button" class="util-btn" id="fs-toggle-btn" aria-label="Toggle Fullscreen" title="Fullscreen">
+        <span id="fs-icon"></span>
+      </button>
+
+      <div class="dock" id="audio-dock">
+        <button type="button" class="util-btn dock-btn" id="dock-toggle-btn" aria-label="Sound settings" aria-expanded="false">
+          <span id="dock-icon"></span>
+        </button>
+        <div class="dock-pop" id="dock-pop" role="group" aria-label="Sound settings" hidden>
+          <button type="button" class="dock-mute" id="dock-mute-btn" aria-pressed="false">MUTE</button>
+          <label class="dock-vol-label">
+            <span>Volume</span>
+            <input type="range" id="dock-vol-range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Page Stage -->
+    <main class="stage" id="stage" aria-live="polite"></main>
+
+    <!-- Bottom Storybook Navigation Bar -->
+    <footer class="nav" id="nav-bar" role="navigation" aria-label="Storybook chapter navigation">
+      <button type="button" class="nav-btn" id="nav-prev" aria-label="Previous chapter">
+        <span class="nav-ico" id="nav-prev-ico"></span>
+        <span class="nav-txt" id="nav-prev-txt">Previous</span>
+      </button>
+
+      <div class="nav-mid">
+        <div class="nav-meta-row">
+          <span class="nav-count" id="nav-count">01 <i>/</i> 12</span>
+          <span class="nav-sep">•</span>
+          <span class="nav-name" id="nav-name">The Invitation</span>
+        </div>
+        <div class="nav-dots" id="nav-dots" aria-label="Chapter progress"></div>
+      </div>
+
+      <button type="button" class="nav-btn" id="nav-next" aria-label="Next chapter">
+        <span class="nav-txt" id="nav-next-txt">Next</span>
+        <span class="nav-ico" id="nav-next-ico"></span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close photo viewer"></button>
+    <button type="button" class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous photo"></button>
+    <figure class="lb-fig" id="lb-fig">
+      <div class="lb-photo" id="lb-photo-wrap"></div>
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-arrow lb-next" id="lb-next" aria-label="Next photo"></button>
+  </div>
+
+  <noscript>
+    <div style="padding:2rem;text-align:center;font-family:sans-serif;color:#87536C;background:#FFF5E9;">
+      Please enable JavaScript to open Dedee Araaa's 20th Birthday Storybook.
+    </div>
+  </noscript>
+
+  <!-- Vanilla JS Modules (Ordered cleanly, no build tool required) -->
+  <script src="./js/data.js"></script>
+  <script src="./js/icons.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/interactions.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/calculator.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
